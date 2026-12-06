@@ -1,4 +1,4 @@
-import {joinLink,notifyHost,bindStreamControls,loadSession,storeSession,forgetSession} from './livestream.js?v=1';
+import {joinLink,notifyHost,bindStreamControls,loadSession,storeSession,forgetSession} from './livestream.js?v=2';
 import {teamPalette} from './duos.js?v=31';
 import {createStats} from './stats.js?v=31';
 import {playSfx,sfxEnabled,setSfxEnabled} from './sfx.js?v=31';
