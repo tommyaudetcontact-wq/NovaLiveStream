@@ -7,7 +7,7 @@ import {budget} from './quality.js?v=31';
 import {bindMusic,openMusic,musicControls,startMusic} from './music.js?v=31';
 import {renderTable,bindTable,portrait,avatarNames} from './table-ui.js?v=31';
 import './scenery.js?v=31';
-import {transport} from './transport.js?v=31';
+import {transport} from './transport.js?v=34';
 import {captureScene,animateScene,showTurnArrival} from './effects.js?v=31';
 const $=s=>document.querySelector(s),app=$('#app'),avatars=avatarNames.map((_,i)=>portrait(i));
 const colors=['coral','cyan','lime','violet'],names={coral:'Corail',cyan:'Azur',lime:'Lime',violet:'Violet'},symbols={skip:'⊘',reverse:'⇄',wild:'✦','+2':'+2','+4':'+4'},worlds={coral:'Braise sauvage',cyan:'Turbo-mécano',lime:'Jungle électrique',violet:'Cosmo-renard',wild:'Faille cosmique'};

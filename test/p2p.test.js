@@ -74,3 +74,15 @@ test('live : 32 joueurs humains, refus du 33e, reconnexion et refus du mot de pa
  await assert.rejects(guests[0].g.request('control',{password:'tommy123'},guests[0].s),/incorrect/);await host.request('action',{room:h.code,type:'start'},h);assert.equal(state.status,'playing');assert.equal(state.players.length,32);assert(!JSON.stringify(state).includes(h.token));
  }finally{subs.reverse().forEach(s=>s.close())}
 });
+
+test('déconnexion en cours : remplacement puis reconnexion avec les mêmes cartes',async()=>{
+ const host=(await import('../public/transport.js?away-host')).transport,guest=(await import('../public/transport.js?away-guest')).transport,other=(await import('../public/transport.js?away-other')).transport;
+ const h=await host.request('create',{});let hs,gs;const sh=host.subscribe(h,s=>hs=s,()=>{});
+ const a=await guest.request('join',{room:h.code,name:'Alice'}),sa=guest.subscribe(a,s=>gs=s,()=>{});
+ const b=await other.request('join',{room:h.code,name:'Bob'}),sb=other.subscribe(b,()=>{},()=>{});
+ await host.request('action',{room:h.code,type:'start'},h);await new Promise(r=>setImmediate(r));
+ const id=gs.me,hand=structuredClone(gs.hand);sa.close();assert.equal(hs.players.find(p=>p.id===id).bot,true);
+ const returning=(await import('../public/transport.js?away-return')).transport;
+ const restored=await returning.request('join',{room:h.code,token:a.token});let rs;const sr=returning.subscribe(restored,s=>rs=s,()=>{});await new Promise(r=>setImmediate(r));
+ assert.equal(hs.players.find(p=>p.id===id).bot,false);assert.equal(rs.me,id);assert.deepEqual(rs.hand,hand);sr.close();sb.close();sh.close();
+});
